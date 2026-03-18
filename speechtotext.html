@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speech Recognition</title>
+
+ <style>
+    body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+#output{
+    margin:20px 0;
+    font-size:18px;
+    color:#333;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:5px;
+    background:#4facfe;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0077ff;
+}
+ </style>
+</head>
+<body>
+<div class="container">
+    <h1>Speech Recognition</h1>
+    <p id="output">Click the button and start speaking...</p>
+    <button id="startBtn">Start Listening</button>
+</div>
+
+<script>
+const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+recognition.lang = 'es-ES';
+
+recognition.onresult = (event) => {
+  const transcript = event.results[0][0].transcript;
+  document.getElementById("output").innerText = transcript;
+  console.log(transcript);
+};
+
+document.getElementById("startBtn").onclick = () => {
+    recognition.start();
+};
+</script>
+
+</body>
+</html>
